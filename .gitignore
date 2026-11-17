@@ -1,7 +1,13 @@
 # --- Артефакты сборки CMake (out-of-source) ---
 build/
+<<<<<<< HEAD
 
 # --- Артефакты CMake (in-source, если кто-то запустит `cmake .`) ---
+=======
+/out/
+
+# --- Артефакты CMake (in-source) ---
+>>>>>>> friend/main
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
@@ -15,15 +21,39 @@ compile_commands.json
 *.dylib
 *.dll
 *.exe
+<<<<<<< HEAD
 /game
 !/game/
 
 # --- IDE ---
 .vscode/*
 .idea/
+=======
+*.pdb
+*.ilk
+*.lib
+*.exp
+
+# --- IDE ---
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/c_cpp_properties.json
+.idea/
+.vs/
+*.user
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+>>>>>>> friend/main
 
 # --- Логи и временные файлы ---
 *.log
 *.tmp
+<<<<<<< HEAD
 *.temp
 
+=======
+*.temp
+>>>>>>> friend/main

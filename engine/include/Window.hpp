@@ -6,44 +6,51 @@
 
 namespace Engine {
 
-class Window {
-public:
-    Window(int width, int height, const std::string& title);
-    ~Window();
+    class Window {
+    public:
+        Window(int width, int height, const std::string& title);
+        ~Window();
 
-    Window(const Window&)            = delete;
-    Window& operator=(const Window&) = delete;
-    Window(Window&&)                 = delete;
-    Window& operator=(Window&&)      = delete;
+        Window(const Window&)            = delete;
+        Window& operator=(const Window&) = delete;
+        Window(Window&&)                 = delete;
+        Window& operator=(Window&&)      = delete;
 
-    bool shouldClose() const;
-    void swapBuffers() const;
-    void pollEvents() const;
-    
-    bool isKeyPressed(int key) const;
-    bool isMouseButtonPressed(int button) const; // <--- ДОБАВЛЕНО
+        bool shouldClose() const;
+        void swapBuffers() const;
+        void pollEvents() const;
+        
+        bool isKeyPressed(int key) const;
+        bool isMouseButtonPressed(int button) const;
 
-    GLFWwindow* getNativeWindow() const { return m_window; }
+        GLFWwindow* getNativeWindow() const { return m_window; }
 
-    float consumeDeltaX();
-    float consumeDeltaY();
-    float getSensitivity() const { return m_sensitivity; }
+        float consumeDeltaX();
+        float consumeDeltaY();
+        float getSensitivity() const { return m_sensitivity; }
 
-private:
-    GLFWwindow* m_window = nullptr;
-    int         m_width;
-    int         m_height;
-    std::string m_title;
+        // НОВОЕ: Геттеры для получения актуального размера окна
+        int getWidth() const { return m_width; }
+        int getHeight() const { return m_height; }
 
-    bool  m_firstMouse = true;
-    float m_lastX = 400.0f;
-    float m_lastY = 300.0f;
-    float m_deltaX = 0.0f;
-    float m_deltaY = 0.0f;
-    float m_sensitivity = 0.1f;
+    private:
+        GLFWwindow* m_window = nullptr;
+        int         m_width;
+        int         m_height;
+        std::string m_title;
 
-    void init();
-    static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
-};
+        bool  m_firstMouse = true;
+        float m_lastX = 400.0f;
+        float m_lastY = 300.0f;
+        float m_deltaX = 0.0f;
+        float m_deltaY = 0.0f;
+        float m_sensitivity = 0.1f;
+
+        void init();
+        static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
+        
+        // НОВОЕ: Коллбэк для изменения размера окна
+        static void framebufferSizeCallback(GLFWwindow* window, int width, int height);
+    };
 
 } // namespace Engine

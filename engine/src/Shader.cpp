@@ -55,6 +55,7 @@ namespace Engine {
     void Shader::checkCompileErrors(unsigned int shader, const std::string& type){
         int success;
         char infoLog[1024];
+<<<<<<< HEAD
         if (type != "PPOGRAMM"){
             glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
 
@@ -71,6 +72,24 @@ namespace Engine {
             }
         }
 
+=======
+        
+        if (type != "PROGRAMM") {
+            // Проверка компиляции шейдера
+            glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+            if (!success) {
+                glGetShaderInfoLog(shader, 1024, nullptr, infoLog);
+                throw std::runtime_error("Shader compilation error (" + type + ") :\n" + infoLog);
+            }
+        } else {
+            // Проверка линковки программы
+            glGetProgramiv(shader, GL_LINK_STATUS, &success);
+            if (!success) {
+                glGetProgramInfoLog(shader, 1024, nullptr, infoLog);
+                throw std::runtime_error("Shader linking error (" + type + ") :\n" + infoLog);
+            }
+        }
+>>>>>>> friend/main
     }
 
 } // namespace Engine
