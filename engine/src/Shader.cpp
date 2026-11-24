@@ -15,7 +15,7 @@ namespace Engine {
         checkCompileErrors(vertex, "VERTEX");
 
         // Компиляция фрагмент шейдера
-        fragment = glad_glCreateShader(GL_FRAGMENT_SHADER);
+        fragment = glCreateShader(GL_FRAGMENT_SHADER);
         glShaderSource(fragment, 1, &fragmentCode, nullptr);
         glCompileShader(fragment);
         checkCompileErrors(fragment, "FRAGMENT");
@@ -25,9 +25,9 @@ namespace Engine {
         glAttachShader(m_id, vertex);
         glAttachShader(m_id, fragment);
         glLinkProgram(m_id);
-        checkCompileErrors(m_id, "PROGRAMM");
+        checkCompileErrors(m_id, "PROGRAM");
 
-        // Удаление шейдеров
+        // Удаление шейдеров (они уже скомпилированы в программу)
         glDeleteShader(vertex);
         glDeleteShader(fragment);
     }
@@ -38,43 +38,20 @@ namespace Engine {
         }
     }
 
-
     void Shader::use() const {
         glUseProgram(m_id);
     }
 
-
     void Shader::setMat4(const std::string& name, const glm::mat4& mat) const {
-
         // Ищем местоположение переменной в шейдере и передаём матрицу
         glUniformMatrix4fv(glGetUniformLocation(m_id, name.c_str()), 1, GL_FALSE, glm::value_ptr(mat));
-
     }
-
 
     void Shader::checkCompileErrors(unsigned int shader, const std::string& type){
         int success;
         char infoLog[1024];
-<<<<<<< HEAD
-        if (type != "PPOGRAMM"){
-            glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
 
-            if (!success){
-                glGetShaderInfoLog(shader, 1024, nullptr, infoLog);
-                throw std::runtime_error("Shader compilation error (" + type +") :\n" + infoLog);
-
-            } else {
-                glGetProgramiv(shader, GL_LINK_STATUS, &success);
-                if (!success) {
-                    glGetProgramInfoLog(shader, 1024, nullptr, infoLog);
-                    throw std::runtime_error("Shader linking error (" + type + ") :\n" + infoLog);
-                }
-            }
-        }
-
-=======
-        
-        if (type != "PROGRAMM") {
+        if (type != "PROGRAM") {
             // Проверка компиляции шейдера
             glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
             if (!success) {
@@ -89,7 +66,6 @@ namespace Engine {
                 throw std::runtime_error("Shader linking error (" + type + ") :\n" + infoLog);
             }
         }
->>>>>>> friend/main
     }
 
 } // namespace Engine

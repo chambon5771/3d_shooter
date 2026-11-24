@@ -7,6 +7,7 @@ target_sources(engine PRIVATE
     src/Map.cpp
     src/Projectile.cpp
     src/Player.cpp
+    src/Bot.cpp
 )
 
 # PUBLIC — потому что game включает Window.hpp / Shader.hpp

@@ -5,64 +5,42 @@
 
 namespace Engine {
 
-<<<<<<< HEAD
-class Player {
-public:
-    Player(glm::vec3 startPos = glm::vec3(0.0f, 1.0f, 5.0f));
-
-    // Обновляет физику (гравитацию, коллизии)
-    void update(float deltaTime, const Map& map, const glm::vec3& wishDir, bool jumpPressed);
-
-    glm::vec3 getPosition() const { return m_position; }
-    bool isGrounded() const { return m_isGrounded; }
-
-private:
-    glm::vec3 m_position;
-    glm::vec3 m_velocity;
-
-    // Габариты игрока (как в Minecraft)
-    const float m_width = 0.6f;
-    const float m_height = 1.8f;
-    
-    // Параметры физики
-    float m_gravity = 25.0f;
-    float m_jumpForce = 8.0f;
-    float m_speed = 6.0f;
-    
-    bool m_isGrounded = false;
-
-    // Вспомогательный метод для движения по одной оси с проверкой коллизии
-    void moveAxis(glm::vec3& pos, float delta, int axis, const Map& map);
-};
-=======
     class Player {
     public:
         Player(glm::vec3 startPos = glm::vec3(0.0f, 1.0f, 5.0f));
 
-        // Обновляет физику (гравитацию, коллизии)
-        void update(float deltaTime, const Map& map, const glm::vec3& wishDir, bool jumpPressed);
+        // Обновленный update с Dash и Slide
+        void update(float deltaTime, const Map& map, const glm::vec3& wishDir, bool jumpPressed, bool dashPressed, bool slidePressed);
+        
         void setPosition(const glm::vec3& pos) { m_position = pos; }
         glm::vec3 getPosition() const { return m_position; }
         bool isGrounded() const { return m_isGrounded; }
+        
+        // Высота глаз для камеры (опускается при подкате)
+        float getEyeHeight() const { return m_eyeHeight; }
 
     private:
         glm::vec3 m_position;
         glm::vec3 m_velocity;
 
-        // Габариты игрока
         const float m_width = 0.6f;
         const float m_height = 1.8f;
-        
-        // Параметры физики
+
         float m_gravity = 25.0f;
         float m_jumpForce = 8.0f;
         float m_speed = 6.0f;
-        
-        bool m_isGrounded = false;
 
-        // Вспомогательный метод для движения по одной оси с проверкой коллизии
-        void moveAxis(glm::vec3& pos, float delta, int axis, const Map& map);
+        bool m_isGrounded = false;
+        float m_eyeHeight = 1.6f;
+
+        // Переменные для рывка
+        float m_dashCooldown = 0.0f;
+        float m_dashTimer = 0.0f;
+        glm::vec3 m_dashDir;
+
+        // Переменные для подката
+        float m_slideTimer = 0.0f;
+        bool m_isSliding = false;
     };
->>>>>>> friend/main
 
 } // namespace Engine

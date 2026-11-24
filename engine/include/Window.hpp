@@ -19,7 +19,7 @@ namespace Engine {
         bool shouldClose() const;
         void swapBuffers() const;
         void pollEvents() const;
-        
+
         bool isKeyPressed(int key) const;
         bool isMouseButtonPressed(int button) const;
 
@@ -29,9 +29,12 @@ namespace Engine {
         float consumeDeltaY();
         float getSensitivity() const { return m_sensitivity; }
 
-        // НОВОЕ: Геттеры для получения актуального размера окна
         int getWidth() const { return m_width; }
         int getHeight() const { return m_height; }
+
+        // НОВОЕ: Управление курсором (для меню и игры)
+        void setCursorMode(bool visible) const;
+        void getCursorPosition(double& x, double& y) const;
 
     private:
         GLFWwindow* m_window = nullptr;
@@ -48,8 +51,6 @@ namespace Engine {
 
         void init();
         static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
-        
-        // НОВОЕ: Коллбэк для изменения размера окна
         static void framebufferSizeCallback(GLFWwindow* window, int width, int height);
     };
 
